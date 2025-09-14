@@ -7,7 +7,7 @@ const app = express();
 app.use(
   "/products",
   createProxyMiddleware({
-    target: "http://product-services:4200/products",
+    target: `${process.env.PRODUCT_SERVICE_URL}/products`,
     changeOrigin: true,
   })
 );
@@ -16,7 +16,7 @@ app.use(
 app.use(
   "/search",
   createProxyMiddleware({
-    target: "http://search-services:4100/search",
+    target: `${process.env.SEARCH_SERVICE_URL}/search`,
     changeOrigin: true,
   })
 );
