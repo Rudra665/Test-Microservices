@@ -1,0 +1,32 @@
+services:
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      - product-services
+      - search-services
+
+  product-services:
+    build:
+      context: ./product-services
+      dockerfile: Dockerfile
+    ports:
+      - "4200:4200"
+    environment:
+      - MONGODB_URL=${MONGODB_URL}
+      - REDIS_URL=${REDIS_URL}
+      - ELASTIC_SEARCH_URL=${ELASTIC_SEARCH_URL}
+      - ELASTIC_SEARCH_AUTH_KEY=${ELASTIC_SEARCH_AUTH_KEY}
+
+  search-services:
+    build:
+      context: ./search-services
+      dockerfile: Dockerfile
+    ports:
+      - "4100:4100"
+    environment:
+      - ELASTIC_SEARCH_URL=${ELASTIC_SEARCH_URL}
+      - ELASTIC_SEARCH_AUTH_KEY=${ELASTIC_SEARCH_AUTH_KEY}
